@@ -78,6 +78,10 @@ wrf_install()
 Note that the compilation options are different from what is suggested in 
 `https://forum.mmm.ucar.edu/threads/full-wrf-and-wps-installation-example-intel.15229/`
 
+Included advice from 
+`https://forum.mmm.ucar.edu/threads/wrf-arw-v4-6-0-intel-llvm-compilers.17265/`
+
+
 ### libpng compilation
 After the above changes libpng compiles ok
 
@@ -95,3 +99,12 @@ Changed flags to include -Wno-implicit-function-declaration -Wno-incompatible-fu
 
 And it compiled.
 
+### wrf-awr compilation
+add NETCDF and HDF5 environment variables to point to system NETCDF and HDF5 libraries. 
+install tcsh in a conda environment
+```bash
+conda create --name wrf
+conda install -c conda-forge tcsh
+
+cd ~/Code/WRF/
+tcsh ./configure (choose options 78 and 1)
