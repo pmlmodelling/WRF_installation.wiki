@@ -5,6 +5,7 @@ Latest WRF in official github repository:
 ssh scylla
 cd ~/Code
 git clone https://github.com/wrf-model/WRF.git WRF
+git clone --recurse-submodule https://github.com/wrf-model/WRF.git (I should have used this!)
 ```
 # Compilation and testing
 The compilation Scylla specific flags are 
@@ -101,10 +102,36 @@ And it compiled.
 
 ### wrf-awr compilation
 add NETCDF and HDF5 environment variables to point to system NETCDF and HDF5 libraries. 
+export NETCDF=${NETCDF_ROOT}  and  export HDF5=${HDF5_ROOT}
+
 install tcsh in a conda environment
+
 ```bash
 conda create --name wrf
 conda install -c conda-forge tcsh
-
+conda activate wrf
 cd ~/Code/WRF/
-tcsh ./configure (choose options 78 and 1)
+./configure (choose options 78 and 1)
+tcsh ./compile em_real -j 4 >& log.compile
+```
+
+### download and compile WPS
+This is the WRF preprocessing system and includes tools for handling terrain, land use, meteo data and interpolates to WRF grid.
+geogrid.exe → Processes static geographical data (e.g., terrain, land use).
+ungrib.exe → Extracts and decodes meteorological data from GRIB-formatted files.
+metgrid.exe → Interpolates meteorological data onto the WRF simulation domain.
+
+```bash
+git clone https://github.com/wrf-model/WPS.git
+cd WPS
+export WRF_DIR=~/Code/WRF
+./configure (choose option 17 for serial, 19 for parallel)
+The above for some reason doesn't pick mpiifx or mpiicx so manually changes configure.wps
+DM_FC               = mpiifx
+DM_CC               = mpiicx
+
+tcsh ./compile >& log.compile
+
+```
+This finishes the compilation successfully
+
