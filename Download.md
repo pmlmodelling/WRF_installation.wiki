@@ -24,3 +24,15 @@ A good starting point for learning about WRF, code structure and how to use it i
 ` https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Introduction/start.php `
 And a compilation tutorial can be found in 
 `https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compilation_tutorial.php`
+
+When in Scylla, load the appropriate modules for Fortra + C code. 
+```bash
+module use /scyllapfs/sw/modulefiles/{apps,libs,toolchains,mpi,compilers,utils}
+module load libfabric
+module load oneapi/2024.1
+module load netcdf/4.9.2-oneapi-2024.1
+module load hdf5/1.14.5-oneapi-2024.1
+```
+
+I ran the tests in the compilation tutorial and all were passed except for the CSH test. 
+
