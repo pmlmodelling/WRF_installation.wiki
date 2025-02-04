@@ -75,4 +75,17 @@ wrf_install()
 Note that the compilation options are different from what is suggested in 
 `https://forum.mmm.ucar.edu/threads/full-wrf-and-wps-installation-example-intel.15229/`
 
+### libpng compilation
+After the above changes libpng compiles ok
+
+### jasper compilation
+Jasper is throwing errors of undeclared functions when downloading the 1.900 version. I have instead downloaded the latest one from 
+` git clone https://github.com/jasper-software/jasper.git jasper`
+but this throws plenty of other problems so sticking with the old version
+
+Files that have been edited to enable compilation:
+src/libjasper/base/ja_getopt.c Added jas_eprintf to the header. Included #include <stdarg.h> for solving va_start call issues
+
+src/libjasper/bmp/bmp_dec.c added #include "jasper/jas_debug.h" to support jas_eprintf
+
 
