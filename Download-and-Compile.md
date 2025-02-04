@@ -36,3 +36,43 @@ module load hdf5/1.14.5-oneapi-2024.1
 ## Pre compilation tests
 I ran the tests in the compilation tutorial and all were passed except for the CSH test. 
 
+## Additional packages needed by WRF and not provided with Scylla installation
+
+WRF needs additional packages that I have placed in /work/shared/
+I have a function in .bashrc with the required definitions for installing wrf
+wrf_install()
+
+```
+wrf_install()
+{
+        module load libfabric
+        module load oneapi/2024.1
+        module load netcdf/4.9.2-oneapi-2024.1
+        module load hdf5/1.14.5-oneapi-2024.1
+        module load intel_ipp_intel64/latest
+
+        export PATH=.:/work/shared/wrf/libs/bin:${PATH}
+        export LD_LIBRARY_PATH=/work/shared/wrf/libs/lib:/work/shared/wrf/libs/grib2/lib
+        export JASPERLIB=/work/shared/wrf/libs/grib2/lib
+        export JASPERINC=/work/shared/wrf/libs/grib2/include
+
+        export DIR=/work/shared/wrf/libs
+        export CC=mpiicx
+        export CXX=mpicpx
+        export CFLAGS='-O3 -march=native -qipp  -static-intel'
+        export CXXFLAGS='-O3 -march=native -qipp  -static-intel'
+        export F77=mpiifx
+        export FC=mpiifx
+        export F90=mpiifx
+        export FFLAGS='-O3 -march=native -qipp  -static-intel'
+        export CPP='icpx -E'
+        export CXXCPP='icpx -E'
+        export LDFLAGS="-L/work/shared/wrf/libs/lib -L/work/shared/wrf/libs/grib2/lib"
+        export CPPFLAGS="-I/work/shared/wrf/libs/include -I/work/shared/wrf/libs/grib2/include"
+
+}
+```
+Note that the compilation options are different from what is suggested in 
+`https://forum.mmm.ucar.edu/threads/full-wrf-and-wps-installation-example-intel.15229/`
+
+
