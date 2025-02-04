@@ -45,26 +45,29 @@ wrf_install()
 ```
 wrf_install()
 {
-        module load libfabric
-        module load oneapi/2024.1
-        module load netcdf/4.9.2-oneapi-2024.1
-        module load hdf5/1.14.5-oneapi-2024.1
+        module purge
+        prgenv=oneapi # igi
+        vprgenv=2024.1
+        module load ${prgenv}/${vprgenv}
+        module load ucx/1.16.0.mlx
+        module load hdf5-parallel/1.14.5-${prgenv}-${vprgenv}
+        module load netcdf-hdf5parallel/4.9.2-${prgenv}-${vprgenv}
         module load intel_ipp_intel64/latest
 
         export PATH=.:/work/shared/wrf/libs/bin:${PATH}
-        export LD_LIBRARY_PATH=/work/shared/wrf/libs/lib:/work/shared/wrf/libs/grib2/lib
+        export LD_LIBRARY_PATH=/work/shared/wrf/libs/lib:/work/shared/wrf/libs/grib2/lib:${LD_LIBRARY_PATH}
         export JASPERLIB=/work/shared/wrf/libs/grib2/lib
         export JASPERINC=/work/shared/wrf/libs/grib2/include
 
         export DIR=/work/shared/wrf/libs
         export CC=mpiicx
         export CXX=mpicpx
-        export CFLAGS='-O3 -march=native -qipp  -static-intel'
-        export CXXFLAGS='-O3 -march=native -qipp  -static-intel'
+        export CFLAGS='-O3 -march=native -qipp  -static-intel -Wno-implicit-function-declaration -Wno-incompatible-function-pointer-types -Wno-unused-command-line-argument'
+        export CXXFLAGS='-O3 -march=native -qipp  -static-intel -Wno-implicit-function-declaration -Wno-incompatible-function-pointer-types -Wno-unused-command-line-argument'
         export F77=mpiifx
         export FC=mpiifx
         export F90=mpiifx
-        export FFLAGS='-O3 -march=native -qipp  -static-intel'
+        export FFLAGS='-O3 -march=native -qipp  -static-intel -Wno-implicit-function-declaration -Wno-incompatible-function-pointer-types -Wno-unused-command-line-argument'
         export CPP='icpx -E'
         export CXXCPP='icpx -E'
         export LDFLAGS="-L/work/shared/wrf/libs/lib -L/work/shared/wrf/libs/grib2/lib"
@@ -84,8 +87,11 @@ Jasper is throwing errors of undeclared functions when downloading the 1.900 ver
 but this throws plenty of other problems so sticking with the old version
 
 Files that have been edited to enable compilation:
-src/libjasper/base/ja_getopt.c Added jas_eprintf to the header. Included #include <stdarg.h> for solving va_start call issues
+src/libjasper/base/ja_getopt.c Included #include <stdarg.h> for solving va_start call issues
 
 src/libjasper/bmp/bmp_dec.c added #include "jasper/jas_debug.h" to support jas_eprintf
 
+Changed flags to include -Wno-implicit-function-declaration -Wno-incompatible-function-pointer-types -Wno-unused-command-line-argument
+
+And it compiled.
 
