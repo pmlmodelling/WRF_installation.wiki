@@ -23,3 +23,17 @@ default = 	sed -i "s/start_date.*/start_date = '${YESTERDAY_WPS}','${YESTERDAY_W
 			sed -i "s/opt_metgrid_tbl_path.*/opt_metgrid_tbl_path         = '${ROSE_DATA}'/g" namelist.wps;
 			cp namelist.wps ${ROSE_DATAC};
 ```
+The land use and topography data are in 
+
+`/users/modellers/pica/Data/WRF/WPS/geog`
+These are from 2013 so could be updated at some point if necessary.
+
+Common WRF templates and scripts can be found in 
+
+```bash
+/data/sthenno1/backup/pica/models/fvcom-projects/mycoast/run/wrf/
+/data/sthenno1/backup/pica/models/WRF/pml-uk-wrf/grids/
+and in Ceto
+~/Models/WRF_common/
+```
+
