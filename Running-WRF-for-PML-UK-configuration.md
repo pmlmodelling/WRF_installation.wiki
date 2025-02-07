@@ -52,5 +52,20 @@ ln -s ../data/WRF_common/geo_em.* ./
 ./metgrid.exe # to perform the interpolation to the specified domain
 ```
 
+Next is to adjust the soil levels in the namelist.input file 
+```bash
+
+source adjust_soil.sh 
+
+# and adjust names in met_em files as 
+for file in met_em.d03.*; do
+    mv "$file" "${file//:/_}"
+done
+for file in met_em.d01.*; do     mv "$file" "${file//:/_}"; done
+for file in met_em.d02.*; do     mv "$file" "${file//:/_}"; done
+
+./real.exe
+```
+
 
 
