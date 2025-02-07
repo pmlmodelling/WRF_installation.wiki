@@ -36,4 +36,21 @@ Common WRF templates and scripts can be found in
 and in Ceto
 ~/Models/WRF_common/
 ```
+With the wps namelist written, we can run metgrid.exe to proccess the GFS downloaded data. 
+```bash
+cd /work/shared/wrf/input
+cp ../data/ancillary/link_grib.sh ./
+cp ../data/ancillary/link_run_files.sh ./
+cd /work/shared/wrf/data/GFS
+source temp.sh # this builds the files in forecast_data directory
+cd /work/shared/wrf/input
+bash  link_run_files.sh # This links GFS downloaded files to present directory with 3 letter names (needs variables for time period to consider)
+wrf_install # to load relevant modules 
+./ungrib.exe # this process the GFS files and converts them to Pformat (?)
+ln -s ../data/WRF_common/METGRID.TBL ./
+ln -s ../data/WRF_common/geo_em.* ./
+./metgrid.exe # to perform the interpolation to the specified domain
+```
+
+
 
