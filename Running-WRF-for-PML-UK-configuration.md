@@ -1,4 +1,13 @@
 # Testing WRF compilation
+We are upgrading WRF suit from WRF 4.1.1, WPS 4.1. I don't know what version of metgrid and real were stored in Ceto. 
+The upgrade will probably require updates to the Vtables and other control files. 
+
+GEOGRID.TBL has also been updated but I am not ready to try and re-run this part of the code as I have no experience with it. 
+
+The UNGRIB process should have worked with the "old" namelist.wps
+
+This process has been aided by ChatGPT model 03mini
+ 
 All files needed for a test simulation are stored in scylla
 
 `/work/shared/wrf/data`
@@ -46,8 +55,13 @@ source temp.sh # this builds the files in forecast_data directory
 cd /work/shared/wrf/input
 bash  link_run_files.sh # This links GFS downloaded files to present directory with 3 letter names (needs variables for time period to consider)
 wrf_install # to load relevant modules 
-./ungrib.exe # this process the GFS files and converts them to Pformat (?)
-ln -s ../data/WRF_common/METGRID.TBL ./
+
+# link with latest Vtable for GFS
+ln -s /users/modellers/rito/Code/WPS/ungrib/Variable_Tables/Vtable.GFS ./Vtable
+./ungrib.exe # this process the GFS files and converts them to FLX (?)
+# copy uptodate METGRID.TBL
+cp  /users/modellers/rito/Code/WPS/metgrid/METGRID.TBL.ARW ./METGRID.TBL 
+# ln -s ../data/WRF_common/METGRID.TBL ./
 ln -s ../data/WRF_common/geo_em.* ./
 ./metgrid.exe # to perform the interpolation to the specified domain
 ```
@@ -66,6 +80,10 @@ for file in met_em.d02.*; do     mv "$file" "${file//:/_}"; done
 
 ./real.exe
 ```
+
+real.exe failes with the old Vtable and namelist.input. The error is `not enough eta levels to reach p_top`
+
+I updated METGRID.TBL and namelist.wps to the latest versions in the github. Re-ran ungrib.exe and metgrid.exe. As far as I can tell, the changes haven't created different met_em files than before. 
 
 
 
