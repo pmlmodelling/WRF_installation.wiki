@@ -85,5 +85,15 @@ real.exe failes with the old Vtable and namelist.input. The error is `not enough
 
 I updated METGRID.TBL and namelist.wps to the latest versions in the github. Re-ran ungrib.exe and metgrid.exe. As far as I can tell, the changes haven't created different met_em files than before. 
 
+I updated namelist.input with the latest version but keeping the same options except for:
+```bash
+damp_opt                            = 3, # this was 0 before to improve stability
+gwd_opt                             = 1,      0,     0, # this wasn't in the namelist before.  I  suspect this makes it more stable
+ auto_levels_opt                     = 1, # the default is 2. Probably would be a better option but needs e_vert, dzbot or p_top adjusted to work with newest WRF
+```
+
+
+
+
 
 
