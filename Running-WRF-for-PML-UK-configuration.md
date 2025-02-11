@@ -89,7 +89,16 @@ I updated namelist.input with the latest version but keeping the same options ex
 ```bash
 damp_opt                            = 3, # this was 0 before to improve stability
 gwd_opt                             = 1,      0,     0, # this wasn't in the namelist before.  I  suspect this makes it more stable
- auto_levels_opt                     = 1, # the default is 2. Probably would be a better option but needs e_vert, dzbot or p_top adjusted to work with newest WRF
+auto_levels_opt                     = 1, # the default is 2. Probably would be a better option but needs e_vert, dzbot or p_top adjusted to work with newest WRF
+ghg_input                           = 0,               ! Option to read CAMtr_volume_mixing_ratio files of green house gas values. Default is 1.
+
+```
+
+WRF expects some additional files found in WRF_common and in ~/Code/WRF/run such as:
+``` bash
+cp ~/Code/WRF/run/RRTM_DATA .
+cp ~/Code/WRF/run/VEGPARM.TBL .  # the one in WRF_common gave errors
+cp ~/Code/WRF/run/LANDUSE.TBL .  # the one in WRF_common didn't give errors but I assume it is safer to use the latest TBL
 ```
 
 
