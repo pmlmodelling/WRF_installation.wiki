@@ -99,6 +99,9 @@ WRF expects some additional files found in WRF_common and in ~/Code/WRF/run such
 cp ~/Code/WRF/run/RRTM_DATA .
 cp ~/Code/WRF/run/VEGPARM.TBL .  # the one in WRF_common gave errors
 cp ~/Code/WRF/run/LANDUSE.TBL .  # the one in WRF_common didn't give errors but I assume it is safer to use the latest TBL
+cp  ~/Code/WRF/run/SOILPARM.TBL ./
+cp  ~/Code/WRF/run/GENPARM.TBL ./
+
 ```
 
 
