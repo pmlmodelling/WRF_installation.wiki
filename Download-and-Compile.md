@@ -35,7 +35,7 @@ module load netcdf/4.9.2-oneapi-2024.1
 module load hdf5/1.14.5-oneapi-2024.1
 ```
 ## Pre compilation tests
-I ran the tests in the compilation tutorial and all were passed except for the CSH test. 
+I ran the tests in the compilation tutorial and all were passed except for the CSH test. I ended up installing tcsh in a conda environment to run the install commands. 
 
 ## Additional packages needed by WRF and not provided with Scylla installation
 
